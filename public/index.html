@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Agro Best — Smart farming for Kenya</title>
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8C%BE%3C/text%3E%3C/svg%3E" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">🌾</span>
+      <div>
+        <h1>Agro Best</h1>
+        <p class="tag">Smart farming advisor — built for Kenyan farmers</p>
+      </div>
+    </div>
+    <nav>
+      <a href="#crops">Crops</a>
+      <a href="#livestock">Livestock</a>
+      <a href="#agronomist">Ask Agronomist</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h2>Plan your farm. Calculate the cost. Maximise the yield.</h2>
+      <p>Tell us what you want to grow or rear. We'll show you the full procedure, an itemised cost in Kenyan Shillings, expected yield, modern best practice, and locally available alternatives — with prices from real Kenyan suppliers.</p>
+      <div class="hero-status" id="aiStatus">Loading…</div>
+    </section>
+
+    <section id="picker" class="picker">
+      <button class="big-card" data-target="crops" type="button">
+        <span class="big-card-icon">🌽</span>
+        <span class="big-card-title">Crops</span>
+        <span class="big-card-sub">Maize, beans, tomatoes, kale, potatoes, onions, cabbage, bananas + more</span>
+      </button>
+      <button class="big-card" data-target="livestock" type="button">
+        <span class="big-card-icon">🐄</span>
+        <span class="big-card-title">Livestock</span>
+        <span class="big-card-sub">Dairy cows, layers, broilers, goats, pigs, rabbits</span>
+      </button>
+    </section>
+
+    <section id="crops" class="form-section hidden">
+      <h3>🌽 Crop production plan</h3>
+      <form id="cropForm">
+        <label>
+          Crop
+          <input list="cropList" name="crop" required placeholder="e.g. maize" />
+          <datalist id="cropList"></datalist>
+        </label>
+        <label>
+          Land size (acres)
+          <input type="number" name="area" min="0.1" step="0.1" value="1" required />
+        </label>
+        <label>
+          County / location
+          <input list="counties" name="location" placeholder="e.g. Nakuru" />
+          <datalist id="counties">
+            <option>Baringo</option><option>Bomet</option><option>Bungoma</option>
+            <option>Busia</option><option>Elgeyo Marakwet</option><option>Embu</option>
+            <option>Garissa</option><option>Homa Bay</option><option>Isiolo</option>
+            <option>Kajiado</option><option>Kakamega</option><option>Kericho</option>
+            <option>Kiambu</option><option>Kilifi</option><option>Kirinyaga</option>
+            <option>Kisii</option><option>Kisumu</option><option>Kitui</option>
+            <option>Kwale</option><option>Laikipia</option><option>Lamu</option>
+            <option>Machakos</option><option>Makueni</option><option>Mandera</option>
+            <option>Marsabit</option><option>Meru</option><option>Migori</option>
+            <option>Mombasa</option><option>Murang'a</option><option>Nairobi</option>
+            <option>Nakuru</option><option>Nandi</option><option>Narok</option>
+            <option>Nyamira</option><option>Nyandarua</option><option>Nyeri</option>
+            <option>Samburu</option><option>Siaya</option><option>Taita Taveta</option>
+            <option>Tana River</option><option>Tharaka Nithi</option><option>Trans Nzoia</option>
+            <option>Turkana</option><option>Uasin Gishu</option><option>Vihiga</option>
+            <option>Wajir</option><option>West Pokot</option>
+          </datalist>
+        </label>
+        <label>
+          Season
+          <select name="season">
+            <option value="long rains (March–July)">Long rains (March–July)</option>
+            <option value="short rains (October–December)">Short rains (October–December)</option>
+            <option value="dry-season irrigated">Dry-season irrigated</option>
+          </select>
+        </label>
+        <button class="primary" type="submit">Generate plan</button>
+      </form>
+    </section>
+
+    <section id="livestock" class="form-section hidden">
+      <h3>🐄 Livestock enterprise plan</h3>
+      <form id="livestockForm">
+        <label>
+          Animal
+          <input list="animalList" name="animal" required placeholder="e.g. dairy cow" />
+          <datalist id="animalList"></datalist>
+        </label>
+        <label>
+          Number of animals
+          <input type="number" name="count" min="1" step="1" value="1" required />
+        </label>
+        <label>
+          Purpose
+          <select name="purpose">
+            <option>Milk</option>
+            <option>Eggs</option>
+            <option>Meat</option>
+            <option>Breeding</option>
+            <option>Mixed</option>
+          </select>
+        </label>
+        <label>
+          County / location
+          <input list="counties" name="location" placeholder="e.g. Kiambu" />
+        </label>
+        <button class="primary" type="submit">Generate plan</button>
+      </form>
+    </section>
+
+    <section id="result" class="hidden"></section>
+
+    <section id="agronomist" class="chat">
+      <h3>👨🏾‍🌾 Ask the Agronomist</h3>
+      <p class="muted">Ask anything: pest problems, soil issues, market timing, breed selection, finance, climate-smart practice…</p>
+      <div id="chatLog"></div>
+      <form id="chatForm">
+        <input name="message" placeholder="e.g. How do I control fall armyworm in maize without chemicals?" required />
+        <button class="primary" type="submit">Send</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p>🌾 Agro Best — Helping Kenyan farmers grow better. Prices are indicative; verify with your local agrovet. Always use KEPHIS-certified seed and PCPB-registered pesticides.</p>
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>

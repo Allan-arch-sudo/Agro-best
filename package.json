@@ -1,0 +1,17 @@
+{
+  "name": "agro-best",
+  "version": "1.0.0",
+  "description": "Smart farming advisor built for Kenyan farmers — crop and livestock planning, costing, and an AI agronomist.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "better-sqlite3": "^12.9.0"
+  }
+}
