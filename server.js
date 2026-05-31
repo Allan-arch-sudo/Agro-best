@@ -1,3 +1,4 @@
+require("dotenv").config();
 const http = require("http");
 const fs = require("fs");
 const path = require("path");
@@ -569,8 +570,7 @@ const server = http.createServer(async (req, res) => {
   }
   if (req.method === "GET" && req.url === "/api/catalog") {
     return sendJson(res, 200, {
-      crops: Object.entries(crops).map(([k, v]) => ({ key: k, name: v.name })),
-      livestock: Object.entries(livestock).map(([k, v]) => ({ key: k, name: v.name })),
+      ...listAll(),
       aiEnabled: !!GEMINI_API_KEY,
     });
   }

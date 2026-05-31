@@ -38,10 +38,10 @@ function reload() {
 
 function listAll() {
   const cropRows = db
-    .prepare("SELECT key, name, summary, updated_at FROM crops ORDER BY name")
+    .prepare("SELECT key, name, summary, image_url, updated_at FROM crops ORDER BY name")
     .all();
   const lsRows = db
-    .prepare("SELECT key, name, summary, updated_at FROM livestock ORDER BY name")
+    .prepare("SELECT key, name, summary, image_url, updated_at FROM livestock ORDER BY name")
     .all();
   return { crops: cropRows, livestock: lsRows };
 }
